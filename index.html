@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reverse Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Reverse Quiz</h1>
+
+    <!-- Screen 1: choose level and number of questions -->
+    <section id="setup-screen">
+      <p class="label">Choose your level:</p>
+      <div id="level-buttons" class="level-buttons"></div>
+
+      <p class="label">How many questions in this round?</p>
+      <select id="count-select">
+        <option value="3">3 questions</option>
+        <option value="5" selected>5 questions</option>
+        <option value="10">10 questions</option>
+        <option value="all">All questions</option>
+      </select>
+
+      <button id="start-btn" class="main-btn" disabled>Start Round</button>
+    </section>
+
+    <!-- Screen 2: the game -->
+    <section id="game-screen" hidden>
+      <div class="top-bar">
+        <span id="round-info"></span>
+        <span>Score: <strong id="score">0</strong></span>
+      </div>
+
+      <div class="answer-box">
+        <p class="label">Answer:</p>
+        <p id="answer" class="answer"></p>
+      </div>
+
+      <form id="guess-form">
+        <input type="text" id="guess" placeholder="Type a question for this answer..." autocomplete="off" required>
+        <button type="submit">Check Guess</button>
+      </form>
+
+      <div id="feedback" class="feedback"></div>
+
+      <button id="next-btn" class="main-btn" disabled>Next Answer</button>
+    </section>
+
+    <!-- Screen 3: round summary -->
+    <section id="result-screen" hidden>
+      <h2>Round Complete!</h2>
+      <p class="final-score">You scored <strong id="final-score"></strong></p>
+      <button id="again-btn" class="main-btn">Play Another Round</button>
+      <button id="change-btn" class="secondary-btn">Change Level</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
